@@ -19,6 +19,7 @@ export async function getTrackById(trackId: string): Promise<TrackDetailsSource>
       },
     }
   );
+  
 
   if (!response.ok) {
     throw new Error(`Ошибка: ${response.status}`);
@@ -63,3 +64,58 @@ export async function getTasks(): Promise<Array<TrackListItemOutput>> {
   const json: GetTrackListOutput = await response.json();
   return (json.data);
 }
+
+////////////////////////////////////////////////////////////
+
+
+// import mockData from '../files_json/mockTracks.json';
+
+// // Типы (можно оставить как есть)
+// type TrackAttachment = {
+//   url: string;
+// };
+
+// type TrackListItemOutputAttributes = {
+//   title: string;
+//   attachments: Array<TrackAttachment>;
+// };
+
+// export type TrackListItemOutput = {
+//   id: string;
+//   attributes: TrackListItemOutputAttributes;
+// };
+
+// export type TrackDetailsSource = {
+//   id: string;
+//   attributes: {
+//     title: string;
+//     lyrics: string | null;
+//   };
+// };
+
+// // Моковая реализация getTasks
+
+// export async function getTasks(): Promise<Array<TrackListItemOutput>> {
+//   await new Promise((resolve) => setTimeout(resolve, 300));
+//   return mockData.data as Array<TrackListItemOutput>;
+// }
+
+// // Моковая реализация getTrackById
+
+// export async function getTrackById(trackId: string): Promise<TrackDetailsSource> {
+//   await new Promise((resolve) => setTimeout(resolve, 300));
+
+//   const track = mockData.data.find((item) => item.id === trackId);
+
+//   if (!track) {
+//     throw new Error(`Трек с id ${trackId} не найден в моке`);
+//   }
+
+//   return {
+//     id: track.id,
+//     attributes: {
+//       title: track.attributes.title,
+//       lyrics: track.attributes.lyrics ?? null, 
+//     },
+//   };
+// }
